@@ -1,0 +1,7 @@
+{
+  "example_unseen_01": {
+    "species": "example_species",
+    "path": "/path/to/image.jpg",
+    "kind": "raw"
+  }
+}
