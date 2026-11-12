@@ -53,9 +53,9 @@ Copy `unseen_samples.example.json` to `unseen_samples.json` and replace its samp
 
 ## Configuration and results / 配置与结果
 
-Edit `MODEL_BATCH_SIZE` and `MODEL_NUM_WORKERS` in `pipeline/settings.py`; values are manual starting points, not measured maxima. `--output-root` and `--experiment` choose the result location. Preserve the experiment name and configuration when resuming. A completed model can reuse its best checkpoint; intermediate checkpoints restore optimizer, scheduler and progress. The notebook uses a separate `_xxjs` experiment name and does not automatically copy checkpoints from older experiments.
+Edit `MODEL_BATCH_SIZE` and `MODEL_NUM_WORKERS` in `pipeline/settings.py`; values are manual starting points, not measured maxima. `--output-root` and `--experiment` choose the result location. Preserve the experiment name and configuration when resuming. A completed model can reuse its best checkpoint; intermediate checkpoints restore optimizer, scheduler and progress. The default experiment name is `butterfly_wing_experiment`; to resume an earlier experiment, set `--experiment` to its existing name and keep the data and training configuration consistent.
 
-在 `pipeline/settings.py` 中编辑 `MODEL_BATCH_SIZE` 和 `MODEL_NUM_WORKERS`；这些是手动初始值，不是实测最大值。`--output-root` 和 `--experiment` 可设置结果位置。续训时保持实验名和配置一致；已完成模型可复用最佳权重，中断模型从已保存的优化器、学习率和进度继续。默认 `_xxjs` 实验目录不会自动复制旧实验权重。
+在 `pipeline/settings.py` 中编辑 `MODEL_BATCH_SIZE` 和 `MODEL_NUM_WORKERS`；这些是手动初始值，不是实测最大值。`--output-root` 和 `--experiment` 可设置结果位置。续训时保持实验名和配置一致；已完成模型可复用最佳权重，中断模型从已保存的优化器、学习率和进度继续。默认实验名为 `butterfly_wing_experiment`；如需续训已有实验，请将 `--experiment` 设置为原实验名，并保持数据与训练配置一致。
 
 The unseen tree inserts each unseen individual at its nearest reference tip. Original reference topology and pairwise branch lengths are retained; the new branch length is the cosine distance. This is a similarity-based heuristic, not a newly computed UPGMA tree. Unseen UMAP remains a joint fit and can move existing points.
 
