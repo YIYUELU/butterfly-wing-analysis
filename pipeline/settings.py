@@ -68,7 +68,7 @@ WORKSPACE = Path(PIPELINE_WORKSPACE)
 WORKSPACE.mkdir(parents=True, exist_ok=True)
 DATA_PATH = str(WORKSPACE / '成图20261024')  
 INPUT_TYPE = 'raw'                           # raw / chunks
-EXPERIMENT_NAME = 'parallel_train_08_raw_train_test_xxjs'        
+EXPERIMENT_NAME = 'butterfly_wing_experiment'        
 OUTPUT_ROOT = str(WORKSPACE / 'butterfly_results')
 WORK_ROOT = str(WORKSPACE / '.butterfly_work')
 CACHE_ROOT = str(WORKSPACE / '.butterfly_array_cache')
